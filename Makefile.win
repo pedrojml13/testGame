@@ -1,0 +1,43 @@
+# Project: Proyecto1
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = obj/main.o obj/entidad.o obj/mapa.o obj/personaje.o obj/pedit.o obj/interfaz.o
+LINKOBJ  = obj/main.o obj/entidad.o obj/mapa.o obj/personaje.o obj/pedit.o obj/interfaz.o
+LIBS     = -L"D:/Programas/Dev-Cpp/MinGW64/lib" -L"D:/Programas/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc -L"D:/Users/Desktop/Desktop/Programas/SFML-2.4.2/lib" -lsfml-audio -lsfml-graphics -lsfml-window -lsfml-system
+INCS     = -I"D:/Programas/Dev-Cpp/MinGW64/include" -I"D:/Programas/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"D:/Programas/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"D:/Programas/Dev-Cpp/MinGW64/include" -I"D:/Programas/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"D:/Programas/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"D:/Programas/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = bin/Proyecto1.exe
+CXXFLAGS = $(CXXINCS) -Ofast -std=c++11
+CFLAGS   = $(INCS) -Ofast
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+obj/main.o: main.cpp
+	$(CPP) -c main.cpp -o obj/main.o $(CXXFLAGS)
+
+obj/entidad.o: entidad.cpp
+	$(CPP) -c entidad.cpp -o obj/entidad.o $(CXXFLAGS)
+
+obj/mapa.o: mapa.cpp
+	$(CPP) -c mapa.cpp -o obj/mapa.o $(CXXFLAGS)
+
+obj/personaje.o: personaje.cpp
+	$(CPP) -c personaje.cpp -o obj/personaje.o $(CXXFLAGS)
+
+obj/pedit.o: pedit.cpp
+	$(CPP) -c pedit.cpp -o obj/pedit.o $(CXXFLAGS)
+
+obj/interfaz.o: interfaz.cpp
+	$(CPP) -c interfaz.cpp -o obj/interfaz.o $(CXXFLAGS)
